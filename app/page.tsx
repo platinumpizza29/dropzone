@@ -24,6 +24,7 @@ import {
   Star,
   Terminal,
 } from "lucide-react";
+import { HeaderCta } from "@/components/auth/header-cta";
 import { UserMenu } from "@/components/auth/user-menu";
 import CountUp from "@/components/CountUp";
 import { SearchConsole } from "@/components/landing/search-console";
@@ -399,9 +400,7 @@ export default function Home() {
               <Kbd>⌘K</Kbd>
             </a>
             <UserMenu />
-            <a href="#maintainers" className={buttonVariants()}>
-              Submit Project
-            </a>
+            <HeaderCta />
           </div>
         </div>
       </header>
