@@ -12,7 +12,9 @@ bun install
 bun dev          # http://localhost:3000
 ```
 
-Set `NEXT_PUBLIC_API_URL` if the API isn't at `http://localhost:8080`.
+The app calls `/api/v1/*` on its own origin and Next.js forwards those requests
+to the API. Set `API_ORIGIN` (server-side, e.g. in `.env.local` or on Vercel) if
+the API isn't at `http://localhost:8080`.
 
 - `bun run build` / `bun start`: production build / serve
 - `bun run lint`: Biome checks

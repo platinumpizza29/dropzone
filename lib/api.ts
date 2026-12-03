@@ -1,8 +1,9 @@
 // Client for dropzone-server. The refresh token lives in the server's httpOnly
 // `dz_refresh` cookie; the short-lived access token is kept in memory only.
 
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+// Same-origin: next.config.ts forwards /api/v1/* to the API server (API_ORIGIN),
+// so the login cookie is first-party and works in every browser.
+const API = "/api/v1";
 
 export type User = {
   id: string;
@@ -121,7 +122,7 @@ async function request<T>(
   if (token) headers.Authorization = `Bearer ${token}`;
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/api/v1${path}`, {
+    res = await fetch(`${API}${path}`, {
       method,
       credentials: "include",
       headers,
@@ -353,7 +354,7 @@ export const listReleases = async (slug: string) =>
   ).releases;
 
 export const githubLoginUrl = (redirect = "/") =>
-  `${API_URL}/api/v1/auth/github?redirect=${encodeURIComponent(redirect)}`;
+  `${API}/auth/github?redirect=${encodeURIComponent(redirect)}`;
 
 /** Same rule as the server: only same-site paths like "/dashboard". */
 export const safeRedirect = (p: string | null) =>
