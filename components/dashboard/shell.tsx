@@ -6,13 +6,13 @@ import {
   FolderGit2,
   LayoutDashboard,
   LoaderCircle,
-  Package,
   Settings,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Suspense, use, useEffect, useState } from "react";
 import { UserMenu } from "@/components/auth/user-menu";
+import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { refresh, type User } from "@/lib/api";
@@ -166,11 +166,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-svh flex-1">
         <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-background lg:flex">
           <Link href="/" className="flex h-16 items-center gap-3 px-6">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Package className="size-5" />
-            </span>
+            <LogoMark className="size-8 text-primary" />
             <span className="flex flex-col leading-tight">
-              <span className="font-bold tracking-tight">Dropzone</span>
+              <span className="font-display font-bold tracking-tight">
+                Dropzone
+              </span>
               <span className="text-xs text-muted-foreground">
                 Maintainer Console
               </span>

@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { themeScript } from "@/lib/theme-script";
 
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
+});
+
+// Wordmark font for the logo.
+const display = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "700",
 });
 
 const geistMono = Geist_Mono({
@@ -23,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full scroll-pt-16 scroll-smooth antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${display.variable} h-full scroll-pt-16 scroll-smooth antialiased`}
       // The theme script below adds `dark` and color-scheme before React hydrates.
       suppressHydrationWarning
     >

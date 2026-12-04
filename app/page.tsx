@@ -13,7 +13,6 @@ import {
   HardDrive,
   Lock,
   MessageSquareText,
-  Package,
   Palette,
   Search,
   Shield,
@@ -27,6 +26,7 @@ import { HeaderCta } from "@/components/auth/header-cta";
 import { UserMenu } from "@/components/auth/user-menu";
 import CountUp from "@/components/CountUp";
 import { SearchConsole } from "@/components/landing/search-console";
+import { LogoMark } from "@/components/logo";
 import ShinyText from "@/components/ShinyText";
 import SplitText from "@/components/SplitText";
 import SpotlightCard from "@/components/SpotlightCard";
@@ -351,10 +351,8 @@ export default function Home() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-8">
           <div className="flex items-center gap-6">
             <a href="/" className="flex items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Package className="size-5" />
-              </span>
-              <span className="text-xl font-semibold tracking-tight">
+              <LogoMark className="size-8 text-primary" />
+              <span className="font-display text-xl font-bold tracking-tight">
                 Dropzone
               </span>
             </a>
@@ -847,10 +845,10 @@ export default function Home() {
           <div className="mb-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-4 lg:col-span-2 lg:pr-6">
               <div className="flex items-center gap-2">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <Package className="size-5" />
+                <LogoMark className="size-8 text-primary" />
+                <span className="font-display text-xl font-bold tracking-tight">
+                  Dropzone
                 </span>
-                <span className="text-xl font-semibold">Dropzone</span>
               </div>
               <p className="text-sm text-muted-foreground">
                 The discovery and verification catalog for engineering teams and

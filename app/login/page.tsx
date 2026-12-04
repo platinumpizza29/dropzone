@@ -1,8 +1,8 @@
-import { Package } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/auth-form";
 import DotGrid from "@/components/DotGrid";
+import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata: Metadata = { title: "Sign in — Dropzone" };
@@ -25,10 +25,10 @@ export default function LoginPage() {
         <ThemeToggle />
       </div>
       <a href="/" className="relative mb-8 flex items-center gap-2">
-        <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Package className="size-5" />
+        <LogoMark className="size-10 text-primary" />
+        <span className="font-display text-2xl font-bold tracking-tight">
+          Dropzone
         </span>
-        <span className="text-2xl font-semibold tracking-tight">Dropzone</span>
       </a>
       {/* useSearchParams needs a Suspense boundary to prerender. */}
       <Suspense fallback={<div className="h-140 w-full max-w-md" />}>
