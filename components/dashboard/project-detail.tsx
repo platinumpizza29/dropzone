@@ -9,6 +9,7 @@ import {
   FolderGit2,
   LoaderCircle,
   Rocket,
+  Share2,
   Tag,
   Trash2,
   Workflow,
@@ -194,6 +195,12 @@ export function ProjectDetail() {
             className={buttonVariants({ variant: "outline" })}
           >
             <ExternalLink /> View Public Listing
+          </Link>
+          <Link
+            href={`/dashboard/projects/${p.slug}/share`}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            <Share2 /> Share
           </Link>
           {isOwner && (
             <>

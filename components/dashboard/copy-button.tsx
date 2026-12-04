@@ -4,13 +4,22 @@ import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function CopyButton({ value, label }: { value: string; label: string }) {
+/** Icon-only by default; pass `children` for a labelled button ("Copy Markdown"). */
+export function CopyButton({
+  value,
+  label,
+  children,
+}: {
+  value: string;
+  label: string;
+  children?: React.ReactNode;
+}) {
   const [copied, setCopied] = useState(false);
   return (
     <Button
       type="button"
-      variant="ghost"
-      size="icon-xs"
+      variant={children ? "outline" : "ghost"}
+      size={children ? "sm" : "icon-xs"}
       aria-label={copied ? "Copied" : label}
       title={label}
       onClick={() =>
@@ -25,6 +34,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       ) : (
         <Copy />
       )}
+      {children && (copied ? "Copied" : children)}
     </Button>
   );
 }
