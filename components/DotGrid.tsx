@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useEffect, useRef } from "react";
+import { useResolvedTheme } from "@/lib/theme";
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -98,6 +99,8 @@ interface DotGridProps {
   gap?: number;
   baseColor?: string;
   activeColor?: string;
+  /** Overrides `baseColor` / `activeColor` while the site is in dark mode. */
+  dark?: { baseColor?: string; activeColor?: string };
   proximity?: number;
   strength?: number;
   bounce?: number;
@@ -159,8 +162,9 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
 const DotGrid = ({
   dotSize = 5,
   gap = 18,
-  baseColor = "#3a3446",
-  activeColor = "#ffffff",
+  baseColor: lightBase = "#3a3446",
+  activeColor: lightActive = "#ffffff",
+  dark,
   proximity = 140,
   strength = 1,
   bounce = 0.6,
@@ -182,6 +186,9 @@ const DotGrid = ({
   className = "",
   style,
 }: DotGridProps) => {
+  const isDark = useResolvedTheme() === "dark";
+  const baseColor = (isDark && dark?.baseColor) || lightBase;
+  const activeColor = (isDark && dark?.activeColor) || lightActive;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<{ rebuild: () => void; refresh: () => void } | null>(
     null,

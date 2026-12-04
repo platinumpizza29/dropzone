@@ -115,7 +115,6 @@ export function ProjectsPage() {
         {stats.map((s) => (
           <SpotlightCard
             key={s.label}
-            theme="light"
             spotlightColor="rgba(167, 51, 0, 0.1)"
             className="rounded-xl! p-4! ring-1 ring-foreground/10"
           >
@@ -201,13 +200,13 @@ export function ProjectsPage() {
                         <Badge variant="outline" className="font-mono">
                           {p.latest.version}
                         </Badge>
-                        <Badge className="gap-1 bg-emerald-600/10 text-emerald-700">
+                        <Badge className="gap-1 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400">
                           <span className="size-1.5 rounded-full bg-emerald-600" />
                           Released
                         </Badge>
                       </>
                     ) : (
-                      <Badge className="gap-1 bg-amber-500/15 text-amber-700">
+                      <Badge className="gap-1 bg-amber-500/15 text-amber-700 dark:text-amber-400">
                         <span className="size-1.5 rounded-full bg-amber-500" />
                         No releases yet
                       </Badge>

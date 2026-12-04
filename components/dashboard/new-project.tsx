@@ -334,7 +334,7 @@ export function NewProject() {
                   </div>
                   {repo && (
                     <p className="flex flex-wrap items-center gap-2 rounded-lg bg-emerald-600/10 px-3 py-2 text-sm">
-                      <CircleCheck className="size-4 text-emerald-700" />
+                      <CircleCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
                       Found{" "}
                       <strong className="font-mono">{repo.fullName}</strong>
                       <span className="flex items-center gap-1 text-muted-foreground">
@@ -537,11 +537,11 @@ export function NewProject() {
               text="Live"
               color="#a73300"
               shineColor="#ffb59d"
+              dark={{ color: "#f0875a", shineColor: "#ffd2c2" }}
               speed={2}
             />
           </div>
           <SpotlightCard
-            theme="light"
             spotlightColor="rgba(167, 51, 0, 0.12)"
             className="space-y-3 rounded-xl! p-5! ring-1 ring-foreground/10"
           >

@@ -51,12 +51,13 @@ const statusStyle: Record<
   running: {
     label: "Running",
     icon: LoaderCircle,
-    className: "text-blue-700 bg-blue-600/10 [&_svg]:animate-spin",
+    className:
+      "text-blue-700 dark:text-blue-400 bg-blue-600/10 [&_svg]:animate-spin",
   },
   success: {
     label: "Success",
     icon: CircleCheck,
-    className: "text-emerald-700 bg-emerald-600/10",
+    className: "text-emerald-700 dark:text-emerald-400 bg-emerald-600/10",
   },
   skipped: {
     label: "Skipped",
@@ -323,7 +324,7 @@ export function PipelinePage() {
           </div>
           <div className="flex shrink-0 items-center gap-3">
             {saved && (
-              <span className="flex items-center gap-1.5 text-sm text-emerald-700">
+              <span className="flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400">
                 <CircleCheck className="size-4" /> Changes saved
               </span>
             )}
@@ -352,7 +353,7 @@ export function PipelinePage() {
           text="Import releases when they’re published on GitHub."
           aside={
             pl.enabled && state.github_repo ? (
-              <Badge className="gap-1.5 bg-emerald-600/10 text-emerald-700">
+              <Badge className="gap-1.5 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400">
                 <span className="size-1.5 rounded-full bg-emerald-600" />
                 Active
               </Badge>
@@ -391,7 +392,7 @@ export function PipelinePage() {
                 accepted.
               </p>
             ) : (
-              <p className="text-sm text-amber-700">
+              <p className="text-sm text-amber-700 dark:text-amber-400">
                 Link a github.com repository to accept releases.
               </p>
             )}
@@ -476,7 +477,7 @@ export function PipelinePage() {
               <CopyButton value={pl.webhook_url} label="Copy payload URL" />
             </div>
             {localWebhook && (
-              <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-800">
+              <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-400">
                 GitHub can’t reach localhost. Run a tunnel and set{" "}
                 <code>WEBHOOK_BASE_URL</code> on the server; see the setup
                 steps.
@@ -586,6 +587,7 @@ export function PipelinePage() {
                 text="Import running…"
                 color="#1d4ed8"
                 shineColor="#93c5fd"
+                dark={{ color: "#60a5fa", shineColor: "#dbeafe" }}
                 speed={2}
                 className="text-sm"
               />

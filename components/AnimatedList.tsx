@@ -24,6 +24,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useResolvedTheme } from "@/lib/theme";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -291,7 +292,7 @@ const AnimatedList = ({
   fadeSize = 56,
   displayScrollbar = true,
   frame = true,
-  theme = "dark",
+  theme: themeProp,
   accentColor,
   radius = 14,
   gap = 8,
@@ -301,6 +302,8 @@ const AnimatedList = ({
   itemClassName = "",
   style,
 }: AnimatedListProps) => {
+  const siteTheme = useResolvedTheme();
+  const theme = themeProp ?? siteTheme;
   const rootRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);

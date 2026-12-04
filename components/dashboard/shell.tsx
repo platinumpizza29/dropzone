@@ -7,11 +7,13 @@ import {
   LayoutDashboard,
   LoaderCircle,
   Package,
+  Settings,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Suspense, use, useEffect, useState } from "react";
 import { UserMenu } from "@/components/auth/user-menu";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { refresh, type User } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -20,15 +22,24 @@ const nav = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "Hosted Projects", href: "/dashboard/projects", icon: FolderGit2 },
   { label: "Analytics", href: "/dashboard/analytics", icon: ChartLine },
+  { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
-type Session = { user: User | null; error: string };
+type Session = {
+  user: User | null;
+  error: string;
+  setUser: (u: User) => void;
+};
 /** Exact match for Overview; prefix match for sections with sub-pages. */
 const isActive = (href: string, pathname: string) =>
   pathname === href ||
   (href !== "/dashboard" && pathname.startsWith(`${href}/`));
 
-const SessionContext = createContext<Session>({ user: null, error: "" });
+const SessionContext = createContext<Session>({
+  user: null,
+  error: "",
+  setUser: () => {},
+});
 
 /** The signed-in user; only call it inside <RequireUser>. */
 export function useUser() {
@@ -36,6 +47,9 @@ export function useUser() {
   if (!user) throw new Error("useUser must be used inside <RequireUser>");
   return user;
 }
+
+/** Replaces the signed-in user after an account change (profile, avatar, email). */
+export const useSetUser = () => use(SessionContext).setUser;
 
 /**
  * Page-level guard: shows a spinner until the session loads. The layout must
@@ -148,7 +162,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   return (
-    <SessionContext value={{ user, error }}>
+    <SessionContext value={{ user, error, setUser }}>
       <div className="flex min-h-svh flex-1">
         <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-background lg:flex">
           <Link href="/" className="flex h-16 items-center gap-3 px-6">
@@ -187,7 +201,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <nav className="flex flex-1 gap-1 lg:hidden">
               <WithPathname view={MobileNav} />
             </nav>
-            <UserMenu />
+            <div className="flex items-center gap-1">
+              <ThemeToggle />
+              <UserMenu user={user} />
+            </div>
           </header>
           <main className="mx-auto w-full max-w-360 flex-1 space-y-8 bg-muted/40 p-4 sm:p-8">
             {children}

@@ -6,12 +6,10 @@ import {
   FileArchive,
   FolderGit2,
   LoaderCircle,
-  Package,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { UserMenu } from "@/components/auth/user-menu";
 import CountUp from "@/components/CountUp";
 import { ago, byNewest, formatBytes, sum } from "@/components/dashboard/data";
 import SplitText from "@/components/SplitText";
@@ -34,6 +32,7 @@ import {
   type ReleaseFile,
 } from "@/lib/api";
 import { categoryLabel } from "@/lib/categories";
+import { PublicHeader } from "./header";
 
 function DownloadLink({ file }: { file: ReleaseFile }) {
   return (
@@ -70,19 +69,7 @@ export function PublicProjectPage() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Package className="size-5" />
-            </span>
-            <span className="text-xl font-semibold tracking-tight">
-              Dropzone
-            </span>
-          </Link>
-          <UserMenu />
-        </div>
-      </header>
+      <PublicHeader />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-10 sm:px-8">
         {error ? (
@@ -154,9 +141,12 @@ function Listing({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span>
                 by{" "}
-                <strong className="font-medium text-foreground">
+                <Link
+                  href={`/users/${p.owner_username}`}
+                  className="font-medium text-foreground hover:underline"
+                >
                   @{p.owner_username}
-                </strong>
+                </Link>
               </span>
               <span>·</span>
               <span className="flex items-center gap-1">
@@ -185,7 +175,6 @@ function Listing({
 
           {/* Latest release download card */}
           <SpotlightCard
-            theme="light"
             spotlightColor="rgba(167, 51, 0, 0.12)"
             className="w-full shrink-0 rounded-2xl! p-6! ring-1 ring-foreground/10 lg:w-96"
           >
@@ -235,6 +224,30 @@ function Listing({
           </SpotlightCard>
         </div>
       </section>
+
+      {!!p.images?.length && (
+        <section
+          aria-label="Screenshots"
+          className="flex snap-x gap-4 overflow-x-auto pb-2"
+        >
+          {p.images.map((img, i) => (
+            <a
+              key={img.id}
+              href={img.url}
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 snap-start overflow-hidden rounded-xl ring-1 ring-foreground/10"
+            >
+              {/* biome-ignore lint/performance/noImgElement: R2-hosted user uploads, no next/image loader configured */}
+              <img
+                src={img.url}
+                alt={`${p.name} screenshot ${i + 1}`}
+                className="h-56 w-auto max-w-[80vw] object-cover sm:h-72"
+              />
+            </a>
+          ))}
+        </section>
+      )}
 
       <div className="grid items-start gap-6 lg:grid-cols-12">
         {/* About */}

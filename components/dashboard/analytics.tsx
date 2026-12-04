@@ -269,7 +269,7 @@ export function AnalyticsPage() {
                     <span>No downloads in the previous {a.days} days</span>
                   ) : (
                     <span
-                      className={`flex items-center gap-1 font-medium ${change >= 0 ? "text-emerald-700" : "text-destructive"}`}
+                      className={`flex items-center gap-1 font-medium ${change >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-destructive"}`}
                     >
                       {change >= 0 ? (
                         <TrendingUp className="size-4" />
@@ -325,7 +325,6 @@ export function AnalyticsPage() {
             ].map((s) => (
               <SpotlightCard
                 key={s.label}
-                theme="light"
                 spotlightColor="rgba(167, 51, 0, 0.1)"
                 className="rounded-xl! p-5! ring-1 ring-foreground/10"
               >

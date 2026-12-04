@@ -20,7 +20,11 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
         })
       }
     >
-      {copied ? <Check className="text-emerald-600" /> : <Copy />}
+      {copied ? (
+        <Check className="text-emerald-600 dark:text-emerald-400" />
+      ) : (
+        <Copy />
+      )}
     </Button>
   );
 }
