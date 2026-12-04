@@ -2,7 +2,6 @@ import {
   ArrowLeftRight,
   ArrowRight,
   BadgeCheck,
-  BookOpen,
   Brain,
   ChartLine,
   ChevronRight,
@@ -24,12 +23,14 @@ import {
   Star,
   Terminal,
 } from "lucide-react";
+import { HeaderCta } from "@/components/auth/header-cta";
 import { UserMenu } from "@/components/auth/user-menu";
 import CountUp from "@/components/CountUp";
 import { SearchConsole } from "@/components/landing/search-console";
 import ShinyText from "@/components/ShinyText";
 import SplitText from "@/components/SplitText";
 import SpotlightCard from "@/components/SpotlightCard";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -41,7 +42,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
@@ -49,6 +49,7 @@ import { cn } from "@/lib/utils";
 // shortcut: all listings, ratings and reviews are static placeholder data; swap for a real data source before launch.
 
 const nav = [
+  ["Browse", "/projects"],
   ["Explore Software", "#categories"],
   ["Trending", "#trending"],
   ["Compare", "#compare"],
@@ -68,7 +69,7 @@ const stats = [
   },
   {
     icon: Download,
-    tone: "bg-blue-600/10 text-blue-600",
+    tone: "bg-blue-600/10 text-blue-600 dark:text-blue-400",
     to: 21.6,
     decimals: 1,
     suffix: "M+",
@@ -77,7 +78,7 @@ const stats = [
   },
   {
     icon: MessageSquareText,
-    tone: "bg-amber-500/10 text-amber-600",
+    tone: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     to: 2.1,
     decimals: 1,
     suffix: "M+",
@@ -86,7 +87,7 @@ const stats = [
   },
   {
     icon: ShieldCheck,
-    tone: "bg-emerald-600/10 text-emerald-700",
+    tone: "bg-emerald-600/10 text-emerald-700 dark:text-emerald-400",
     to: 100,
     suffix: "% Clean",
     title: "Zero Malware Guarantee",
@@ -299,33 +300,15 @@ const reviews = [
 ];
 
 const footer = {
-  "Software Directory": [
-    "Browse All Apps",
-    "Open Source Hub",
-    "B2B Infrastructure",
-    "Developer Tooling",
-    "Security & Compliance",
+  Directory: [
+    ["Browse projects", "/projects"],
+    ["Search", "#search"],
+    ["Categories", "#categories"],
   ],
-  "For Developers": [
-    "Submit a Project",
-    "Vendor Portal",
-    "Claim Verified Badge",
-    "API & SDK",
-    "Sponsorships",
-  ],
-  Resources: [
-    "Software Matrix",
-    "Peer Reviews",
-    "Benchmark Reports",
-    "Tech Stack Guides",
-    "Release Radar",
-  ],
-  Company: [
-    "About Dropzone",
-    "Security & Integrity",
-    "Terms of Service",
-    "Privacy Policy",
-    "System Status",
+  "For Maintainers": [
+    ["Submit a project", "/dashboard/projects/new"],
+    ["Maintainer dashboard", "/dashboard"],
+    ["Sign in", "/login"],
   ],
 };
 
@@ -398,10 +381,9 @@ export default function Home() {
               </span>
               <Kbd>⌘K</Kbd>
             </a>
+            <ThemeToggle />
             <UserMenu />
-            <a href="#maintainers" className={buttonVariants()}>
-              Submit Project
-            </a>
+            <HeaderCta />
           </div>
         </div>
       </header>
@@ -423,6 +405,7 @@ export default function Home() {
                 text="The open source & business software hub"
                 color="#5b5f64"
                 shineColor="#a73300"
+                dark={{ color: "#a1a1aa", shineColor: "#ff8a5c" }}
                 speed={3}
                 className="text-xs font-semibold tracking-wider uppercase"
               />
@@ -458,7 +441,7 @@ export default function Home() {
                   </span>
                 </div>
                 <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
-                  <ShieldCheck className="size-4 text-emerald-600" />
+                  <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
                   SHA-256 checksums verified daily
                 </span>
               </div>
@@ -483,7 +466,7 @@ export default function Home() {
                   },
                   {
                     initials: "G",
-                    tone: "bg-blue-600/10 text-blue-600",
+                    tone: "bg-blue-600/10 text-blue-600 dark:text-blue-400",
                     name: "Gemini Platform",
                     sub: "Google Cloud Agent Studio",
                     badge: "Enterprise Leader",
@@ -517,7 +500,7 @@ export default function Home() {
                           <div>
                             <h3 className="flex items-center gap-1.5 text-lg font-bold">
                               {p.name}
-                              <BadgeCheck className="size-4 text-blue-600" />
+                              <BadgeCheck className="size-4 text-blue-600 dark:text-blue-400" />
                             </h3>
                             <span className="text-sm text-muted-foreground">
                               {p.sub}
@@ -529,7 +512,7 @@ export default function Home() {
                         </Badge>
                       </div>
                       <div className="flex items-center gap-2 text-sm">
-                        <span className="font-bold text-amber-600">
+                        <span className="font-bold text-amber-600 dark:text-amber-400">
                           {p.rating}
                         </span>
                         <Stars />
@@ -540,7 +523,7 @@ export default function Home() {
                       <ul className="mt-3 space-y-2 text-sm">
                         {p.points.map((pt) => (
                           <li key={pt} className="flex items-center gap-2">
-                            <CircleCheck className="size-4 shrink-0 text-emerald-600" />
+                            <CircleCheck className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                             {pt}
                           </li>
                         ))}
@@ -597,17 +580,16 @@ export default function Home() {
                 text="Find top-rated tools for your stack, infrastructure and workflows."
               />
               <a
-                href="/categories"
+                href="/projects"
                 className={cn(buttonVariants({ variant: "link" }), "px-0")}
               >
-                View all 48 categories <ArrowRight />
+                Browse all projects <ArrowRight />
               </a>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {categories.map((c) => (
-                <a key={c.title} href="/categories" className="group block">
+                <a key={c.title} href="/projects" className="group block">
                   <SpotlightCard
-                    theme="light"
                     spotlightColor="rgba(167, 51, 0, 0.12)"
                     className="h-full ring-1 ring-foreground/10"
                   >
@@ -655,7 +637,7 @@ export default function Home() {
                       <div>
                         <CardTitle className="flex items-center gap-1.5 text-lg font-bold">
                           {s.name}
-                          <BadgeCheck className="size-4 text-blue-600" />
+                          <BadgeCheck className="size-4 text-blue-600 dark:text-blue-400" />
                         </CardTitle>
                         <CardDescription>{s.publisher}</CardDescription>
                       </div>
@@ -754,7 +736,8 @@ export default function Home() {
                             <dd
                               className={cn(
                                 "font-semibold",
-                                v === "Included" && "text-emerald-700",
+                                v === "Included" &&
+                                  "text-emerald-700 dark:text-emerald-400",
                               )}
                             >
                               {v}
@@ -763,15 +746,6 @@ export default function Home() {
                         ))}
                       </dl>
                     </div>
-                    <a
-                      href={`/compare/${c.name.toLowerCase()}`}
-                      className={cn(
-                        buttonVariants({ variant: "outline" }),
-                        "w-full",
-                      )}
-                    >
-                      View {c.name} Breakdown
-                    </a>
                   </div>
                 ))}
               </div>
@@ -797,19 +771,10 @@ export default function Home() {
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a
-                    href="/projects/new"
+                    href="/dashboard/projects/new"
                     className={buttonVariants({ size: "lg" })}
                   >
                     Create a Project <CirclePlus />
-                  </a>
-                  <a
-                    href="/docs"
-                    className={buttonVariants({
-                      size: "lg",
-                      variant: "outline",
-                    })}
-                  >
-                    Maintainer Docs <BookOpen />
                   </a>
                 </div>
               </div>
@@ -879,7 +844,7 @@ export default function Home() {
 
       <footer className="border-t bg-muted pt-10 pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="mb-10 grid gap-8 md:grid-cols-2 lg:grid-cols-6">
+          <div className="mb-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-4 lg:col-span-2 lg:pr-6">
               <div className="flex items-center gap-2">
                 <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -891,30 +856,15 @@ export default function Home() {
                 The discovery and verification catalog for engineering teams and
                 software buyers.
               </p>
-              <form className="flex gap-2">
-                <Input
-                  type="email"
-                  required
-                  aria-label="Email address"
-                  placeholder="developer@work.com"
-                  className="bg-background"
-                />
-                <Button type="submit" variant="secondary">
-                  Subscribe
-                </Button>
-              </form>
             </div>
             {Object.entries(footer).map(([heading, links]) => (
               <div key={heading}>
                 <h3 className="mb-4 text-sm font-semibold">{heading}</h3>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  {links.map((l) => (
-                    <li key={l}>
-                      <a
-                        href={`/${l.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                        className="hover:text-foreground"
-                      >
-                        {l}
+                  {links.map(([label, href]) => (
+                    <li key={label}>
+                      <a href={href} className="hover:text-foreground">
+                        {label}
                       </a>
                     </li>
                   ))}
@@ -927,11 +877,14 @@ export default function Home() {
             <div className="flex flex-wrap gap-2">
               <Badge
                 variant="outline"
-                className="bg-background text-emerald-700"
+                className="bg-background text-emerald-700 dark:text-emerald-400"
               >
                 <ShieldCheck /> Malware-free scans active
               </Badge>
-              <Badge variant="outline" className="bg-background text-blue-600">
+              <Badge
+                variant="outline"
+                className="bg-background text-blue-600 dark:text-blue-400"
+              >
                 <Lock /> SHA-256 checksums verified
               </Badge>
             </div>

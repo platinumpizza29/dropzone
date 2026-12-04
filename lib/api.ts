@@ -11,6 +11,26 @@ export type User = {
   username: string;
   display_name: string | null;
   avatar_url: string | null;
+  bio: string | null;
+  has_password: boolean;
+  created_at: string;
+};
+
+export type PublicProfile = {
+  id: string;
+  username: string;
+  display_name: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  created_at: string;
+  project_count: number;
+};
+
+export type ProjectImage = {
+  id: string;
+  url: string;
+  content_type: string;
+  size_bytes: number;
   created_at: string;
 };
 
@@ -26,6 +46,8 @@ export type Project = {
   category: string;
   created_at: string;
   updated_at: string;
+  /** Only on single-project reads (getProject). */
+  images?: ProjectImage[];
 };
 
 export type Pipeline = {
@@ -215,16 +237,14 @@ export const createRelease = async (
   ).release;
 
 /**
- * Uploads one file to a release: get a presigned R2 URL, PUT the bytes there,
- * then confirm with the API (which checks the object really landed).
+ * Uploads one file: get a presigned R2 URL from `${base}/upload-url`, PUT the
+ * bytes there, then confirm with POST `base` (which checks the object landed).
  */
-export async function uploadReleaseFile(
-  slug: string,
-  version: string,
+async function upload<T>(
+  base: string,
   file: File,
-  onProgress: (fraction: number) => void,
+  onProgress: (fraction: number) => void = () => {},
 ) {
-  const base = `/projects/${encodeURIComponent(slug)}/releases/${encodeURIComponent(version)}/files`;
   const target = await authed<{
     key: string;
     upload_url: string;
@@ -264,9 +284,82 @@ export async function uploadReleaseFile(
     xhr.send(file);
   });
 
-  return (
-    await authed<{ file: ReleaseFile }>("POST", base, { key: target.key })
+  return authed<T>("POST", base, { key: target.key });
+}
+
+const releasePath = (slug: string, version: string) =>
+  `/projects/${encodeURIComponent(slug)}/releases/${encodeURIComponent(version)}`;
+
+export const uploadReleaseFile = async (
+  slug: string,
+  version: string,
+  file: File,
+  onProgress: (fraction: number) => void,
+) =>
+  (
+    await upload<{ file: ReleaseFile }>(
+      `${releasePath(slug, version)}/files`,
+      file,
+      onProgress,
+    )
   ).file;
+
+/** Deletes a release and all its files. */
+export const deleteRelease = (slug: string, version: string) =>
+  authed<void>("DELETE", releasePath(slug, version));
+
+export const deleteReleaseFile = (
+  slug: string,
+  version: string,
+  fileID: string,
+) =>
+  authed<void>(
+    "DELETE",
+    `${releasePath(slug, version)}/files/${encodeURIComponent(fileID)}`,
+  );
+
+const imagesPath = (slug: string) =>
+  `/projects/${encodeURIComponent(slug)}/images`;
+
+export const uploadProjectImage = async (slug: string, file: File) =>
+  (await upload<{ image: ProjectImage }>(imagesPath(slug), file)).image;
+
+export const deleteProjectImage = (slug: string, imageID: string) =>
+  authed<void>("DELETE", `${imagesPath(slug)}/${encodeURIComponent(imageID)}`);
+
+// --- Account -----------------------------------------------------------------
+
+export const updateProfile = async (
+  patch: Partial<{ username: string; display_name: string; bio: string }>,
+) => (await authed<{ user: User }>("PATCH", "/account", patch)).user;
+
+/** `current` is ignored for accounts without a password (GitHub-only). Signs out other sessions. */
+export const changePassword = (current: string, next: string) =>
+  authed<void>("POST", "/account/password", {
+    current_password: current,
+    new_password: next,
+  });
+
+export const changeEmail = async (email: string, password: string) =>
+  (await authed<{ user: User }>("POST", "/account/email", { email, password }))
+    .user;
+
+export const uploadAvatar = async (file: File) =>
+  (await upload<{ user: User }>("/account/avatar", file)).user;
+
+export const deleteAvatar = async () =>
+  (await authed<{ user: User }>("DELETE", "/account/avatar")).user;
+
+/** Signs out every session, this one included. */
+export async function logoutAll() {
+  await authed<void>("POST", "/auth/logout-all");
+  accessToken = null;
+}
+
+/** Permanently deletes the account, its projects and files. */
+export async function deleteAccount(password: string) {
+  await authed<void>("DELETE", "/account", { password });
+  accessToken = null;
 }
 
 /** Permanently deletes the project, its releases and their stored files. */
@@ -352,6 +445,22 @@ export const listReleases = async (slug: string) =>
       `/projects/${encodeURIComponent(slug)}/releases`,
     )
   ).releases;
+
+export const searchProjects = async (q: string, limit: number, offset = 0) =>
+  (
+    await request<{ projects: Project[] }>(
+      "GET",
+      `/projects?${new URLSearchParams({ q, limit: String(limit), offset: String(offset) })}`,
+    )
+  ).projects;
+
+export const getUserProfile = async (username: string) =>
+  (
+    await request<{ user: PublicProfile }>(
+      "GET",
+      `/users/${encodeURIComponent(username)}`,
+    )
+  ).user;
 
 export const githubLoginUrl = (redirect = "/") =>
   `${API}/auth/github?redirect=${encodeURIComponent(redirect)}`;

@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { useResolvedTheme } from "@/lib/theme";
 
 export type SpotlightShape = "circle" | "beam";
 
@@ -45,7 +46,7 @@ type Settings = {
 
 const THEMES: Record<"dark" | "light", Palette> = {
   dark: {
-    surface: "#111111",
+    surface: "var(--card)",
     border: "rgba(255, 255, 255, 0.08)",
     shadow: "0 24px 48px -24px rgba(0, 0, 0, 0.6)",
     light: "#ffffff",
@@ -53,7 +54,7 @@ const THEMES: Record<"dark" | "light", Palette> = {
     edge: 1,
   },
   light: {
-    surface: "#ffffff",
+    surface: "var(--card)",
     border: "rgba(24, 24, 27, 0.1)",
     shadow:
       "0 1px 2px rgba(24, 24, 27, 0.04), 0 18px 40px -20px rgba(24, 24, 27, 0.16)",
@@ -105,9 +106,11 @@ const SpotlightCard = ({
   ambient = false,
   flare = true,
   grain = 0,
-  theme = "dark",
+  theme: themeProp,
   ...rest
 }: SpotlightCardProps) => {
+  const siteTheme = useResolvedTheme();
+  const theme = themeProp ?? siteTheme;
   const rootRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLSpanElement>(null);
   const grainRef = useRef<HTMLSpanElement>(null);

@@ -10,6 +10,7 @@ import {
   LoaderCircle,
   Rocket,
   Tag,
+  Trash2,
   Workflow,
 } from "lucide-react";
 import Link from "next/link";
@@ -31,30 +32,35 @@ import {
 import { DialogTrigger } from "@/components/ui/dialog";
 import {
   ApiError,
+  deleteRelease,
+  deleteReleaseFile,
   getProject,
   listReleases,
   type Project,
   type Release,
 } from "@/lib/api";
 import { categoryLabel } from "@/lib/categories";
+import { ConfirmButton } from "./confirm-button";
 import { CopyButton } from "./copy-button";
 import { ago, byNewest, formatBytes, sum } from "./data";
 import { DeleteProjectButton } from "./delete-project";
 import { DeployReleaseDialog } from "./deploy-release";
+import { Screenshots } from "./screenshots";
 import { useUser } from "./shell";
 
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const user = useUser();
   const [deploy] = useState(() => createDialogController());
-  const [version, setVersion] = useState(0); // bump to reload after a deploy
+  const [version, setVersion] = useState(0); // bump to reload after a change
+  const reload = () => setVersion((v) => v + 1);
   const [data, setData] = useState<{
     project: Project;
     releases: Release[];
   } | null>(null);
   const [error, setError] = useState<{ notFound: boolean; message: string }>();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `version` is a reload trigger bumped after a deploy
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `version` is a reload trigger bumped after a change
   useEffect(() => {
     Promise.all([getProject(slug), listReleases(slug)])
       .then(([project, releases]) =>
@@ -214,7 +220,7 @@ export function ProjectDetail() {
         <DeployReleaseDialog
           slug={p.slug}
           controller={deploy}
-          onDeployed={() => setVersion((v) => v + 1)}
+          onDeployed={reload}
         />
       )}
 
@@ -223,7 +229,6 @@ export function ProjectDetail() {
         {kpis.map((k) => (
           <SpotlightCard
             key={k.label}
-            theme="light"
             spotlightColor="rgba(167, 51, 0, 0.1)"
             className="rounded-xl! p-5! ring-1 ring-foreground/10"
           >
@@ -238,7 +243,6 @@ export function ProjectDetail() {
           </SpotlightCard>
         ))}
         <SpotlightCard
-          theme="light"
           spotlightColor="rgba(167, 51, 0, 0.1)"
           className="rounded-xl! p-5! ring-1 ring-foreground/10"
         >
@@ -286,6 +290,7 @@ export function ProjectDetail() {
                               text="Latest"
                               color="#a73300"
                               shineColor="#ffb59d"
+                              dark={{ color: "#f0875a", shineColor: "#ffd2c2" }}
                               speed={2.5}
                             />
                           </Badge>
@@ -301,15 +306,36 @@ export function ProjectDetail() {
                         </p>
                       )}
                     </div>
-                    <div className="text-right">
-                      <div className="font-semibold">
-                        {sum(
-                          r.files.map((f) => f.download_count),
-                        ).toLocaleString()}
+                    <div className="flex items-start gap-3">
+                      <div className="text-right">
+                        <div className="font-semibold">
+                          {sum(
+                            r.files.map((f) => f.download_count),
+                          ).toLocaleString()}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          downloads
+                        </div>
                       </div>
-                      <div className="text-xs text-muted-foreground">
-                        downloads
-                      </div>
+                      {isOwner && (
+                        <ConfirmButton
+                          render={
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Delete release ${r.version}`}
+                            />
+                          }
+                          title={`Delete release ${r.version}?`}
+                          description={`This permanently deletes the release${r.files.length ? ` and its ${r.files.length} file${r.files.length === 1 ? "" : "s"}` : ""}. Download links stop working.`}
+                          action="Delete release"
+                          onConfirm={() =>
+                            deleteRelease(p.slug, r.version).then(reload)
+                          }
+                        >
+                          <Trash2 />
+                        </ConfirmButton>
+                      )}
                     </div>
                   </div>
                   {r.files.length > 0 ? (
@@ -332,6 +358,29 @@ export function ProjectDetail() {
                               value={f.download_url}
                               label="Copy download link"
                             />
+                            {isOwner && (
+                              <ConfirmButton
+                                render={
+                                  <Button
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    aria-label={`Delete ${f.filename}`}
+                                  />
+                                }
+                                title={`Delete ${f.filename}?`}
+                                description="The file is removed from storage and its download link stops working."
+                                action="Delete file"
+                                onConfirm={() =>
+                                  deleteReleaseFile(
+                                    p.slug,
+                                    r.version,
+                                    f.id,
+                                  ).then(reload)
+                                }
+                              >
+                                <Trash2 />
+                              </ConfirmButton>
+                            )}
                           </span>
                         </li>
                       ))}
@@ -345,6 +394,14 @@ export function ProjectDetail() {
               ))}
             </CardContent>
           </Card>
+
+          {isOwner && (
+            <Screenshots
+              slug={p.slug}
+              images={p.images ?? []}
+              onChange={reload}
+            />
+          )}
 
           {/* About */}
           <Card>

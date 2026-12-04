@@ -72,7 +72,7 @@ export function Dashboard() {
       label: "Releases",
       value: releases.length,
       icon: Rocket,
-      tone: "text-blue-600",
+      tone: "text-blue-600 dark:text-blue-400",
       foot: releases[0]
         ? `Latest ${ago(releases[0].created_at)}`
         : "None published yet",
@@ -81,14 +81,14 @@ export function Dashboard() {
       label: "Total downloads",
       value: totalDownloads,
       icon: CloudDownload,
-      tone: "text-emerald-700",
+      tone: "text-emerald-700 dark:text-emerald-400",
       foot: "Across all release files",
     },
     {
       label: "Release files",
       value: files,
       icon: Package,
-      tone: "text-amber-600",
+      tone: "text-amber-600 dark:text-amber-400",
       foot: "Binaries & archives",
     },
   ];
@@ -132,6 +132,7 @@ export function Dashboard() {
                   text="Maintainer"
                   color="#5b5f64"
                   shineColor="#a73300"
+                  dark={{ color: "#a1a1aa", shineColor: "#ff8a5c" }}
                   speed={3}
                 />
               </Badge>
@@ -145,7 +146,6 @@ export function Dashboard() {
         {kpis.map((k) => (
           <SpotlightCard
             key={k.label}
-            theme="light"
             spotlightColor="rgba(167, 51, 0, 0.1)"
             className="rounded-xl! p-5! ring-1 ring-foreground/10"
           >
@@ -278,7 +278,6 @@ export function Dashboard() {
               </p>
             ) : (
               <AnimatedList
-                theme="light"
                 frame={false}
                 width="100%"
                 maxHeight={420}

@@ -218,7 +218,7 @@ function DeployForm({ slug, onDone }: { slug: string; onDone: () => void }) {
                   <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
                     {formatBytes(u.file.size)}
                     {u.status === "done" && (
-                      <Check className="size-4 text-emerald-600" />
+                      <Check className="size-4 text-emerald-600 dark:text-emerald-400" />
                     )}
                     {u.status === "uploading" && (
                       <span className="w-9 text-right">

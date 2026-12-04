@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -14,16 +14,19 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { logout, refresh, type User } from "@/lib/api";
 
-export function UserMenu() {
+/** Pass `user` when the page already tracks the session (the dashboard) so edits show up here. */
+export function UserMenu({ user: known }: { user?: User | null }) {
   const router = useRouter();
   // undefined = still checking, null = signed out
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [fetched, setUser] = useState<User | null | undefined>(undefined);
+  const user = known ?? fetched;
 
   useEffect(() => {
+    if (known !== undefined) return;
     refresh()
       .then(setUser)
       .catch(() => setUser(null));
-  }, []);
+  }, [known]);
 
   if (user === undefined) return <div className="size-8" aria-hidden />;
 
@@ -69,6 +72,10 @@ export function UserMenu() {
         <DropdownMenuItem onSelect={() => router.push("/dashboard")}>
           <LayoutDashboard />
           Dashboard
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => router.push("/dashboard/settings")}>
+          <Settings />
+          Settings
         </DropdownMenuItem>
         <DropdownMenuItem
           variant="destructive"

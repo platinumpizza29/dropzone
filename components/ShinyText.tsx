@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef } from "react";
+import { useResolvedTheme } from "@/lib/theme";
 
 type Easing = "smooth" | "linear" | "snappy";
 type Trigger = "loop" | "hover" | "view";
@@ -11,6 +12,8 @@ export interface ShinyTextProps {
   children?: ReactNode;
   color?: string;
   shineColor?: string;
+  /** Overrides `color` / `shineColor` while the site is in dark mode. */
+  dark?: { color?: string; shineColor?: string };
   speed?: number;
   delay?: number;
   angle?: number;
@@ -112,8 +115,9 @@ const blend = (from: number[], to: number[], amount: number) => {
 const ShinyText = ({
   text,
   children,
-  color = "#b5b5b5",
-  shineColor = "#ffffff",
+  color: lightColor = "#b5b5b5",
+  shineColor: lightShine = "#ffffff",
+  dark,
   speed = 2,
   delay = 0,
   angle = 120,
@@ -131,6 +135,9 @@ const ShinyText = ({
   className = "",
   style,
 }: ShinyTextProps) => {
+  const isDark = useResolvedTheme() === "dark";
+  const color = (isDark && dark?.color) || lightColor;
+  const shineColor = (isDark && dark?.shineColor) || lightShine;
   const rootRef = useRef<HTMLSpanElement>(null);
   const glowRef = useRef<HTMLSpanElement>(null);
   const settingsRef = useRef<Settings | null>(null);
