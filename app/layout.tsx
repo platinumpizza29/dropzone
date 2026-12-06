@@ -12,7 +12,7 @@ const inter = Inter({
 const display = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: "700",
+  weight: ["500", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dropzone — Discover, compare and download software",
+  title: "Dropzone — Software releases, by platform",
   description:
-    "Vetted open-source tools and business software, with community reviews and side-by-side comparisons.",
+    "Versioned releases for open-source and business software, with per-platform downloads and always-latest links.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

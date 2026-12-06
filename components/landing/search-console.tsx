@@ -1,11 +1,10 @@
 "use client";
 
+import { Button } from "@animate-ui/react/primitives/buttons/button";
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
 
 const popular = [
@@ -21,6 +20,7 @@ const popular = [
 const searchHref = (q: string) =>
   q ? `/projects?q=${encodeURIComponent(q)}` : "/projects";
 
+/** Styled by app/landing.css (.hm-search). */
 export function SearchConsole() {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
@@ -38,48 +38,47 @@ export function SearchConsole() {
   }, []);
 
   return (
-    <div className="w-full max-w-4xl rounded-2xl bg-card p-3 text-left shadow-xl ring-1 ring-foreground/5 sm:p-4">
+    <div className="hm-search">
       <search>
         <form
-          className="flex flex-col items-center gap-2 rounded-xl bg-muted p-1.5 sm:flex-row"
           onSubmit={(e) => {
             e.preventDefault();
             router.push(searchHref(input.current?.value.trim() ?? ""));
           }}
         >
-          <div className="flex w-full flex-1 items-center gap-2 px-2">
-            <Search className="size-5 text-muted-foreground" />
-            <Input
+          <div className="hm-search__field">
+            <Search aria-hidden="true" />
+            <input
               ref={input}
               type="search"
+              name="q"
               aria-label="Search software"
-              placeholder="Search projects by name, summary or slug..."
-              className="h-10 border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
+              placeholder="Search projects"
+              autoComplete="off"
             />
           </div>
-          <Button type="submit" className="h-10 w-full px-5 sm:w-auto">
+          <Button
+            type="submit"
+            className="hm-btn"
+            hoverScale={1}
+            tapScale={0.97}
+          >
             Search
-            <Kbd className="hidden bg-black/20 text-primary-foreground md:inline-flex">
+            <Kbd className="hidden bg-transparent text-current opacity-80 md:inline-flex">
               ⌘K
             </Kbd>
           </Button>
         </form>
       </search>
 
-      <div className="flex flex-wrap items-center gap-1.5 px-1 pt-4">
-        <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          Popular:
-        </span>
+      <ul className="hm-search__popular" aria-label="Popular searches">
+        <li>Popular</li>
         {popular.map((tag) => (
-          <Link
-            key={tag}
-            href={searchHref(tag)}
-            className="rounded-md bg-muted px-2 py-0.5 text-sm transition-colors hover:bg-accent"
-          >
-            {tag}
-          </Link>
+          <li key={tag}>
+            <Link href={searchHref(tag)}>{tag}</Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

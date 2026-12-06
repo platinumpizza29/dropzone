@@ -1,14 +1,20 @@
 "use client";
 
+import { Button as PressButton } from "@animate-ui/react/primitives/buttons/button";
+import {
+  Tabs,
+  TabsHighlight,
+  TabsHighlightItem,
+  TabsList,
+  TabsTrigger,
+} from "@animate-ui/react/primitives/tabs";
 import { LoaderCircle } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import SplitText from "@/components/SplitText";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import StaggerText from "@/components/ui/staggerText";
 import {
   ApiError,
   githubLoginUrl,
@@ -107,21 +113,17 @@ export function AuthForm() {
   );
 
   return (
-    <div className="w-full max-w-md rounded-2xl bg-card/95 p-6 shadow-xl ring-1 ring-foreground/10 backdrop-blur sm:p-8">
-      <SplitText
-        key={mode}
-        tag="h1"
-        text={mode === "login" ? "Welcome back" : "Create your account"}
-        splitType="chars"
-        delay={25}
-        duration={0.6}
-        trigger="load"
-        className="text-3xl font-bold tracking-tight"
-      />
-      <p className="mt-2 text-center text-muted-foreground">
+    <div className="hm-auth">
+      <h1>
+        {/* key replays the stagger when the mode switches */}
+        <StaggerText key={mode}>
+          {mode === "login" ? "Sign in to Dropzone" : "Create your account"}
+        </StaggerText>
+      </h1>
+      <p className="hm-auth__sub">
         {mode === "login"
-          ? "Sign in to manage your projects and reviews."
-          : "Publish projects and join the community."}
+          ? "Manage your projects, releases and download counts."
+          : "Publish releases with per-platform downloads and latest links."}
       </p>
 
       <Tabs
@@ -134,10 +136,16 @@ export function AuthForm() {
         }}
         className="mt-6"
       >
-        <TabsList className="w-full">
-          <TabsTrigger value="login">Sign in</TabsTrigger>
-          <TabsTrigger value="register">Create account</TabsTrigger>
-        </TabsList>
+        <TabsHighlight className="hm-seg__highlight">
+          <TabsList className="hm-seg hm-seg--full" aria-label="Account">
+            <TabsHighlightItem value="login">
+              <TabsTrigger value="login">Sign in</TabsTrigger>
+            </TabsHighlightItem>
+            <TabsHighlightItem value="register">
+              <TabsTrigger value="register">Create account</TabsTrigger>
+            </TabsHighlightItem>
+          </TabsList>
+        </TabsHighlight>
       </Tabs>
 
       <a
@@ -151,11 +159,7 @@ export function AuthForm() {
         Continue with GitHub
       </a>
 
-      <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground uppercase">
-        <Separator className="flex-1" />
-        or
-        <Separator className="flex-1" />
-      </div>
+      <div className="hm-auth__or">or</div>
 
       <form onSubmit={onSubmit} className="grid gap-4">
         {field("email", "Email", {
@@ -198,10 +202,17 @@ export function AuthForm() {
           </p>
         )}
 
-        <Button type="submit" disabled={pending} className="h-10 w-full">
+        <PressButton
+          type="submit"
+          disabled={pending}
+          aria-busy={pending || undefined}
+          hoverScale={1}
+          tapScale={0.97}
+          className={buttonVariants({ className: "h-10 w-full" })}
+        >
           {pending && <LoaderCircle className="animate-spin" />}
           {mode === "login" ? "Sign in" : "Create account"}
-        </Button>
+        </PressButton>
       </form>
     </div>
   );

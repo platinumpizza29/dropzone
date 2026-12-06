@@ -1,41 +1,43 @@
+import { Effects } from "@animate-ui/react/primitives/effects/effect";
+import { ReducedMotionConfig } from "@animate-ui/react/utils/motion";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/auth-form";
-import DotGrid from "@/components/DotGrid";
+import { GlowPanel } from "@/components/landing/glow-panel";
 import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { PerspectiveGrid } from "@/components/ui/perspective-grid";
+import "../landing.css";
 
 export const metadata: Metadata = { title: "Sign in — Dropzone" };
 
 export default function LoginPage() {
   return (
-    <main className="relative flex min-h-svh flex-1 flex-col items-center justify-center overflow-hidden bg-muted px-4 py-12">
-      <div className="absolute inset-0">
-        <DotGrid
-          dotSize={4}
-          gap={22}
-          baseColor="#d6dae0"
-          activeColor="#a73300"
-          dark={{ baseColor: "#3f3f46", activeColor: "#ff8a5c" }}
-          proximity={120}
-          glow={0.3}
-        />
+    <ReducedMotionConfig>
+      <div className="hm" data-theme="landing">
+        <main className="hm-login">
+          <div className="hm-login__grid" aria-hidden="true">
+            <PerspectiveGrid gridSize={24} fadeRadius={70} />
+          </div>
+          <div className="hm-login__toggle">
+            <ThemeToggle />
+          </div>
+          <div className="hm-login__body">
+            <a href="/" className="hm-brand" aria-label="Dropzone home">
+              <LogoMark />
+              <span>Dropzone</span>
+            </a>
+            {/* useSearchParams needs a Suspense boundary to prerender. */}
+            <Suspense fallback={<div className="h-140 w-full" />}>
+              <Effects fade slide={{ offset: 16 }} blur={{ initialBlur: 4 }}>
+                <GlowPanel>
+                  <AuthForm />
+                </GlowPanel>
+              </Effects>
+            </Suspense>
+          </div>
+        </main>
       </div>
-      <div className="absolute top-4 right-4">
-        <ThemeToggle />
-      </div>
-      <a href="/" className="relative mb-8 flex items-center gap-2">
-        <LogoMark className="size-10 text-primary" />
-        <span className="font-display text-2xl font-bold tracking-tight">
-          Dropzone
-        </span>
-      </a>
-      {/* useSearchParams needs a Suspense boundary to prerender. */}
-      <Suspense fallback={<div className="h-140 w-full max-w-md" />}>
-        <div className="relative w-full max-w-md">
-          <AuthForm />
-        </div>
-      </Suspense>
-    </main>
+    </ReducedMotionConfig>
   );
 }
